@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>LAXI NEURAL 4.0</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{--g:#00FF41;--c:#00E5FF;--r:#FF0033;--v:#B26BFF;--bg:#04070A;--bd:#00FF4144;--gray:#7d8f88;
+  --glass-bg:rgba(10,20,16,0.55);--glass-border:rgba(0,255,65,0.25);
+  --glass-shadow:0 0 30px rgba(0,255,65,0.12), inset 0 1px 0 rgba(255,255,255,0.06);
+  --red-glow:0 0 25px rgba(255,0,51,0.2);--green-glow:0 0 25px rgba(0,255,65,0.25);--card-radius:14px}
+*{margin:0;padding:0;box-sizing:border-box;outline:none;-webkit-tap-highlight-color:transparent;text-transform:uppercase}
+html,body{min-height:100vh;overflow-y:auto}
+body{font-family:'Rajdhani',sans-serif;background:var(--bg);color:#fff}
+#app{position:relative;min-height:100vh}
+.bg{position:fixed;inset:0;z-index:0;background:radial-gradient(circle at 15% 20%,rgba(0,255,65,.07),transparent 55%),radial-gradient(circle at 85% 80%,rgba(255,255,255,.04),transparent 50%),radial-gradient(circle at 50% 50%,rgba(255,0,51,.04),transparent 60%),linear-gradient(180deg,#04070A,#0a1210,#070D0B)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,255,65,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,65,.04) 1px,transparent 1px);background-size:48px 48px;animation:gm 22s linear infinite}
+@keyframes gm{to{transform:translate(48px,48px)}}
+.pt{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--g);box-shadow:0 0 10px var(--g);animation:pf linear infinite;opacity:.7}
+@keyframes pf{0%{transform:translateY(104vh);opacity:0}12%{opacity:.8}88%{opacity:.8}100%{transform:translateY(-8vh) translateX(60px);opacity:0}}
+.page{display:none;min-height:100vh;flex-direction:column;align-items:center;justify-content:center;padding:20px;position:relative;z-index:1}
+.page.on{display:flex}
+h1,h2,label,button,.tag,.num,.nv{font-family:'Orbitron',sans-serif}
+.wrap{width:100%;max-width:450px;text-align:center}
+.brand{width:130px;height:130px;margin:0 auto 22px;border:2px solid var(--g);border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--glass-bg);backdrop-filter:blur(12px);box-shadow:var(--green-glow),var(--glass-shadow);position:relative}
+.brand::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(0,255,65,0.15);animation:pulseRing 2.5s ease-in-out infinite}
+@keyframes pulseRing{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.06);opacity:.2}}
+.brand i{font-size:44px;color:var(--g);text-shadow:0 0 20px rgba(0,255,65,0.6)}
+.ttl{font-size:28px;font-weight:900;line-height:1.1}
+.ttl .a{display:block;background:linear-gradient(120deg,#fff 20%,var(--g) 60%,#fff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.ttl .b{display:block;color:var(--c);font-size:34px;text-shadow:0 0 22px rgba(0,229,255,.6)}
+.sub{font-size:11px;letter-spacing:3px;color:var(--gray);margin:10px 0 24px;font-weight:700}
+#pw{width:100%;padding:16px;background:var(--glass-bg);border:2px solid var(--bd);color:#fff;font-family:'Orbitron';font-size:20px;letter-spacing:9px;text-align:center;font-weight:700;border-radius:var(--card-radius);box-shadow:var(--glass-shadow)}
+#pw:focus{border-color:var(--g)}
+#pw.bad{border-color:var(--r);animation:shk .35s}
+@keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+#err{color:var(--r);font-size:11px;letter-spacing:2px;height:14px;margin-top:9px;font-weight:700}
+.btn{width:100%;padding:15px;border:2px solid var(--g);background:var(--glass-bg);color:var(--g);font-size:12px;font-weight:700;letter-spacing:2px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:var(--card-radius);box-shadow:var(--green-glow),var(--glass-shadow)}
+.btn:active{background:var(--g);color:#04070A}
+.btn.ghost{border-color:var(--bd);color:#fff;box-shadow:none}
+.stack{display:flex;flex-direction:column;gap:12px}
+.dash{display:none;width:100%;max-width:450px;margin:0 auto;padding:18px 14px 90px;position:relative;z-index:2}
+.dash.on{display:block}
+.card{background:var(--glass-bg);border:1px solid var(--glass-border);padding:16px;margin-bottom:12px;border-radius:var(--card-radius);box-shadow:var(--glass-shadow)}
+label{display:block;font-size:10px;letter-spacing:2px;color:var(--g);margin-bottom:6px;font-weight:700}
+select{width:100%;padding:13px;background:rgba(4,7,10,0.8);border:2px solid var(--bd);color:#fff;font-weight:700;font-size:14px;border-radius:8px}
+.box{text-align:center;border:2px solid var(--g);background:rgba(0,255,65,0.03);box-shadow:var(--green-glow)}
+.per{font-size:11px;color:var(--gray);font-family:'Orbitron';letter-spacing:1px}
+#periodNum{color:var(--g);font-size:15px;font-weight:900;word-break:break-all}
+#cdTimer{font-size:46px;color:var(--g);font-family:'Orbitron';font-weight:900;margin:6px 0;text-shadow:0 0 30px rgba(0,255,65,0.5);letter-spacing:4px}
+#result{min-height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;position:relative}
+#result .inner{display:flex;flex-direction:column;align-items:center;gap:9px}
+.rrow{display:flex;align-items:center;justify-content:center;gap:9px}
+.tag{font-weight:900;font-size:22px;padding:10px 24px;border:2px solid;border-radius:10px}
+.tag.big{color:var(--c);border-color:var(--c);box-shadow:inset 0 0 25px rgba(0,229,255,.15),0 0 25px rgba(0,229,255,.25);background:rgba(0,229,255,0.04)}
+.tag.small{color:var(--r);border-color:var(--r);box-shadow:inset 0 0 25px rgba(255,0,51,.15),0 0 25px rgba(255,0,51,.25);background:rgba(255,0,51,0.04)}
+.tag.ph{color:#4a6b5c;border-color:#1e3a2f;box-shadow:none;background:transparent}
+.num{font-size:34px;font-weight:900;width:58px;height:66px;display:flex;align-items:center;justify-content:center;border:2px solid var(--c);color:var(--c);background:rgba(0,229,255,0.05);border-radius:10px;box-shadow:0 0 20px rgba(0,229,255,0.2)}
+.num.ph{color:#3c5b4c;border-color:#1b3428;box-shadow:none;background:transparent}
+.num.sur{border-color:var(--v);color:var(--v);background:rgba(178,107,255,0.12);box-shadow:0 0 25px rgba(178,107,255,0.45)}
+.ai{font-size:10px;letter-spacing:2px;color:var(--v);border:1px solid var(--v);padding:6px 14px;background:rgba(178,107,255,0.09);display:inline-flex;gap:6px;align-items:center;border-radius:20px}
+.ai.ph{color:#4a3b6b;border-color:#2a2140;background:transparent}
+.cw{width:140px;height:4px;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden}
+.cb{height:100%;background:linear-gradient(90deg,var(--g),var(--c));transition:width .4s;border-radius:4px}
+.getBtn{width:100%;margin-top:11px;padding:14px;border:2px solid var(--g);background:rgba(0,255,65,0.07);color:var(--g);font-size:12px;font-weight:900;letter-spacing:2px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:.25s;border-radius:10px}
+.getBtn:active{transform:scale(.985)}
+.getBtn.done{border-color:var(--c);color:var(--c);background:rgba(0,229,255,0.07);opacity:.85}
+.getBtn.hold{border-color:#f0b429;color:#f0b429;background:rgba(240,180,41,.07)}
+.lockhint{font-size:9px;letter-spacing:2px;color:var(--gray);margin-top:7px;font-family:'Orbitron'}
+.draw{margin-top:11px;padding-top:10px;border-top:1px dashed rgba(0,255,65,0.25);font-size:11px;letter-spacing:2px;color:var(--gray);font-family:'Orbitron'}
+#lastNum{font-size:22px;font-weight:900;margin-left:7px;color:#fff}
+#lastNum.b{color:var(--c)}#lastNum.s{color:var(--r)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.st{background:var(--glass-bg);border:1px solid var(--glass-border);padding:14px;text-align:center;border-left:4px solid var(--g);border-radius:var(--card-radius)}
+.st.w{border-left-color:#2ecc71}.st.l{border-left-color:var(--r)}.st.a{border-left-color:#3498db}
+.st span{font-size:9px;letter-spacing:2px;color:var(--gray);font-family:'Orbitron'}
+.st b{display:block;font-family:'Orbitron';font-size:23px;margin-top:3px}
+.st.w b{color:#2ecc71}.st.l b{color:var(--r)}.st.a b{color:#3498db}
+.hi{display:flex;justify-content:space-between;align-items:center;padding:12px 15px;margin-bottom:6px;background:var(--glass-bg);border-left:4px solid var(--g);font-size:12px;border-radius:10px}
+.hi .iss{color:#7d8f88;font-size:10px;font-family:'Orbitron'}
+.hi .sh{font-weight:900}.hi .ac{font-weight:900;color:#fff;padding:0 7px}.hi .lb{font-size:10px}
+.logtabs{display:flex;gap:6px;margin-bottom:10px}
+.ltab{flex:1;padding:9px;border:1px solid var(--bd);background:transparent;color:var(--gray);font-size:9px;font-weight:900;letter-spacing:1.5px;cursor:pointer;font-family:'Orbitron';border-radius:8px}
+.ltab.on{border-color:var(--g);color:var(--g);background:rgba(0,255,65,0.06)}
+#frame{width:100%;height:74vh;border:2px solid var(--bd);background:#000;border-radius:12px}
+.nav{position:fixed;bottom:0;left:0;width:100%;height:68px;background:rgba(6,11,9,0.9);border-top:2px solid var(--bd);display:none;z-index:99}
+.nav.on{display:flex}
+.nv{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--gray);font-size:9px;font-weight:700;letter-spacing:1px;cursor:pointer}
+.nv i{font-size:17px}
+.nv.on{color:var(--g);background:rgba(0,255,65,0.05)}
+.nv.lock{color:var(--r)}
+.badge{font-size:8px;letter-spacing:1.4px;padding:3px 8px;border-radius:6px;display:inline-block;margin-top:6px}
+.badge.inv{color:var(--c);border:1px solid #00e5ff55;background:rgba(0,229,255,.07)}
+.badge.l1{color:#f0b429;border:1px solid #f0b42955;background:rgba(240,180,41,.07)}
+.badge.l2{color:var(--r);border:1px solid #ff003355;background:rgba(255,0,51,.07)}
+.holdbox{display:flex;flex-direction:column;align-items:center;gap:5px}
+.holdbox i{font-size:22px;color:#f0b429;animation:bl 1.2s infinite}
+@keyframes bl{50%{opacity:.3}}
+.holdbox .t1{font-size:11px;font-weight:900;letter-spacing:1.6px;color:#f0b429}
+.holdbox .t2{font-size:8.5px;letter-spacing:1.3px;color:var(--gray)}
+.holdbox .t3{font-family:'Orbitron';font-size:14px;font-weight:900;color:#f0b429;margin-top:2px}
+</style>
+</head>
+<body>
+<div id="app">
+<div class="bg"><div class="grid"></div></div>
+
+<div class="page on" id="loginPage">
+  <div class="wrap">
+    <div class="brand"><i class="fa-solid fa-brain"></i></div>
+    <h1 class="ttl"><span class="a">LAXI NEURAL</span><span class="b">4.0</span></h1>
+    <p class="sub">NEURAL PREDICTION CORE</p>
+    <input id="pw" type="password" inputmode="numeric" maxlength="6" placeholder="••••••">
+    <div id="err"></div>
+    <div style="height:12px"></div>
+    <div class="stack">
+      <button class="btn" onclick="unlock()"><i class="fa-solid fa-lock-open"></i> UNLOCK CORE</button>
+      <button class="btn ghost" onclick="window.open('https://t.me/+zDMG6OFhIyExYzI9','_blank')">JOIN CHANNEL <i class="fa-brands fa-telegram"></i></button>
+    </div>
+  </div>
+</div>
+
+<div class="dash" id="dash">
+  <div id="v-dash" class="view">
+    <div class="card">
+      <label>SELECT MODE</label>
+      <select id="gameSel" onchange="startEngine()">
+        <option value="">-- CHOOSE --</option>
+        <option value="https://www.sikkim2.com/#/login">SIKKIM</option>
+        <option value="https://www.jalwagame.com/#/login">JALWA</option>
+        <option value="https://www.jaiclub18.com/#/login">JAI CLUB</option>
+        <option value="https://bdg59.com/#/">BDG</option>
+        <option value="https://goaok.bet/#/login">GOA</option>
+        <option value="https://www.bigmumbai.win/#/login">BIGMUMBAI</option>
+        <option value="https://www.in999ss.com/#/login">IN999</option>
+        <option value="https://www.diuwin7.com/#/login">DIUWIN</option>
+        <option value="https://www.dmplay20.com/#/login">DMPLAY</option>
+        <option value="https://www.raxiwin.win/#/login">RAXIWIN</option>
+        <option value="https://9k544.com/login?type=0">9K CLUB</option>
+        <option value="https://6eclub1.com/login?type=0">6E CLUB</option>
+      </select>
+    </div>
+
+    <div class="card" id="mktCard" style="display:none">
+      <label>MARKET</label>
+      <select id="mktSel" onchange="switchMarket()">
+        <option value="30">WINGO 30 SEC</option>
+        <option value="60" selected>WINGO 1 MIN</option>
+      </select>
+    </div>
+
+    <div class="card" id="modeCard" style="display:none">
+      <label>OUTPUT MATRIX</label>
+      <select id="modeSel" onchange="onModeChange()">
+        <option value="AI">AI NEURAL ◆ SURESHOT</option>
+        <option value="BS">BIG / SMALL</option>
+        <option value="N2">NUMBER MODE (JACKPOT)</option>
+      </select>
+    </div>
+
+    <div class="card box" id="predCard" style="display:none">
+      <div class="per">PERIOD <span id="periodNum">-------</span></div>
+      <div id="cdTimer">00:00</div>
+      <div id="result" class="locked"><div class="inner" id="inner"></div></div>
+      <button class="getBtn" id="getBtn" onclick="reveal()"><i class="fa-solid fa-bolt"></i> GET RESULT</button>
+      <div class="lockhint" id="lockHint">TAP TO UNLOCK PREDICTION</div>
+      <div class="draw">LAST DRAW <span id="lastNum">—</span></div>
+    </div>
+
+    <div class="stats" id="statsCard" style="display:none">
+      <div class="st w"><span>PASS</span><b id="wC">0</b></div>
+      <div class="st l"><span>FAIL</span><b id="lC">0</b></div>
+      <div class="st a"><span>ACCURACY</span><b id="accR">—</b></div>
+      <div class="st a"><span>ROUNDS</span><b id="tB">0</b></div>
+    </div>
+  </div>
+  <div id="v-game" class="view" style="display:none"><iframe id="frame" src=""></iframe></div>
+  <div id="v-hist" class="view" style="display:none">
+    <h2 class="ttl" style="font-size:19px;margin-bottom:14px"><span class="a">SIGNAL LOG</span></h2>
+    <div class="logtabs">
+      <button class="ltab on" id="ltabPeriod" onclick="setLogFilter('period')">THIS PERIOD</button>
+      <button class="ltab" id="ltabAll" onclick="setLogFilter('all')">ALL PERIODS</button>
+    </div>
+    <div id="log"><div style="text-align:center;color:var(--gray);padding:20px;font-size:12px">NO SIGNALS</div></div>
+  </div>
+</div>
+
+<div class="nav" id="nav">
+  <div class="nv on" onclick="tab('dash',this)"><i class="fa-solid fa-wave-square"></i><span>DASH</span></div>
+  <div class="nv" onclick="tab('game',this)"><i class="fa-solid fa-gamepad"></i><span>GAME</span></div>
+  <div class="nv" onclick="tab('hist',this)"><i class="fa-solid fa-scroll"></i><span>LOG</span></div>
+  <div class="nv lock" onclick="lock()"><i class="fa-solid fa-lock"></i><span>LOCK</span></div>
+</div>
+</div>
+
+<script>
+const API_ROOT = "https://draw.ar-lottery01.com";
+const MARKET = {
+  "30": { path: "/WinGo/WinGo_30S/GetHistoryIssuePage.json", secs: 30, holdMs: 60000 },
+  "60": { path: "/WinGo/WinGo_1M/GetHistoryIssuePage.json",  secs: 60, holdMs: 120000 }
+};
+const PASSCODE = "733210";
+
+let market="60";
+let timer=null, fetching=false, active=false;
+let wins=0, losses=0;
+let curIssue=null, predObj=null, revealedIssue=null;
+let logs=[], logAll=false, hiddenAt=0;
+let recDepth=0, holdEndsAt=0, rawLog=[], invert=false;
+
+let audioCtx=null;
+function initAudio(){ if(!audioCtx){ try{ audioCtx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(audioCtx&&audioCtx.state==='suspended') audioCtx.resume(); }
+function tone(f,d,t='sine',v=.12){ if(!audioCtx) return; try{ const o=audioCtx.createOscillator(),g=audioCtx.createGain(); o.type=t; o.frequency.value=f; g.gain.setValueAtTime(v,audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+d); o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime+d); }catch(e){} }
+function sUnlock(){ initAudio(); tone(520,.1); setTimeout(()=>tone(780,.15),90); }
+function sReveal(){ initAudio(); tone(700,.08,'triangle',.1); setTimeout(()=>tone(1100,.15,'triangle',.1),80); }
+function sWarn(){ initAudio(); tone(440,.07,'sawtooth',.06); }
+function sClick(){ initAudio(); tone(680,.04,'sine',.05); }
+function sErr(){ initAudio(); tone(220,.18,'sawtooth',.1); }
+
+const buf=[];
+function mergeBuf(list){
+  for(const it of list){
+    const iss=String(it.issueNumber);
+    if(!buf.some(x=>x.issueNumber===iss)) buf.push({issueNumber:iss,number:String(it.number)});
+  }
+  buf.sort((a,b)=>a.issueNumber<b.issueNumber?1:-1);
+  if(buf.length>150) buf.length=150;
+}
+const bs=n=>parseInt(n)>=5?"BIG":"SMALL";
+const opp=s=>s==="BIG"?"SMALL":"BIG";
+const nextOf=i=>(BigInt(i)+1n).toString();
+const mmss=ms=>{ const s=Math.max(0,Math.ceil(ms/1000)); return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); };
+
+function unlock(){
+  const el=document.getElementById('pw'), er=document.getElementById('err');
+  if(el.value.trim()===PASSCODE){
+    sUnlock(); er.textContent='';
+    document.getElementById('loginPage').classList.remove('on');
+    document.getElementById('dash').classList.add('on');
+    document.getElementById('nav').classList.add('on');
+    el.value=''; resetSession();
+  } else { sErr(); el.classList.add('bad'); er.textContent='WRONG PASSCODE'; setTimeout(()=>el.classList.remove('bad'),400); }
+}
+document.getElementById('pw').addEventListener('keydown',e=>{ if(e.key==='Enter') unlock(); });
+
+function lock(){
+  sClick(); clearInterval(timer); active=false;
+  curIssue=null; predObj=null; revealedIssue=null; recDepth=0; holdEndsAt=0; rawLog=[]; invert=false;
+  document.getElementById('gameSel').value='';
+  ['predCard','statsCard','mktCard','modeCard'].forEach(id=>document.getElementById(id).style.display='none');
+  document.getElementById('frame').src='';
+  document.getElementById('pw').value=''; document.getElementById('err').textContent='';
+  document.getElementById('nav').classList.remove('on');
+  document.getElementById('dash').classList.remove('on');
+  document.getElementById('loginPage').classList.add('on');
+  document.querySelectorAll('.nv').forEach(n=>n.classList.remove('on'));
+  document.querySelector('.nv').classList.add('on');
+  document.querySelectorAll('.view').forEach(v=>v.style.display='none');
+  document.getElementById('v-dash').style.display='block';
+  renderLog();
+}
+
+function resetSession(){
+  curIssue=null; predObj=null; revealedIssue=null; buf.length=0; recDepth=0; holdEndsAt=0; rawLog=[]; invert=false;
+  document.getElementById('periodNum').textContent='-------';
+  document.getElementById('predCard').style.display='none';
+  document.getElementById('statsCard').style.display='none';
+  renderResult();
+}
+
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='hidden'){ hiddenAt=Date.now(); }
+  else if(hiddenAt && Date.now()-hiddenAt>45000 && !document.getElementById('loginPage').classList.contains('on')){ lock(); hiddenAt=0; }
+});
+
+function tab(id,el){
+  sClick();
+  document.querySelectorAll('.view').forEach(v=>v.style.display='none');
+  document.querySelectorAll('.nv').forEach(n=>n.classList.remove('on'));
+  document.getElementById('v-'+id).style.display='block';
+  if(el) el.classList.add('on');
+  if(id==='hist') renderLog();
+}
+
+function pushRaw(ok){
+  rawLog.push(ok?1:0);
+  if(rawLog.length>8) rawLog.shift();
+  if(rawLog.length>=4){
+    const acc=rawLog.reduce((a,b)=>a+b,0)/rawLog.length;
+    invert = acc < 0.45;
+  }
+}
+
+/* ============================================================
+   ENGINE — choppy detect + 2-pattern markov + gap
+   ============================================================ */
+function analyze(hist){
+  if(!hist || hist.length<14) return { pick: Math.random()<0.5?"BIG":"SMALL", conf:52, run:1 };
+
+  const seq = hist.slice(0,60).map(h=>bs(h.number));
+  const last = seq[0];
+
+  let run=1; while(run<seq.length && seq[run]===last) run++;
+
+  /* choppiness — last 8 me kitne switch */
+  let alt=0;
+  for(let i=0;i<8 && i<seq.length-1;i++) if(seq[i]!==seq[i+1]) alt++;
+
+  /* exact 2-pattern ka historical outcome */
+  let n2=0, b2=0;
+  if(seq.length>4){
+    const p2 = seq[0]+"|"+seq[1];
+    for(let i=2;i<seq.length-1;i++){
+      if(seq[i]+"|"+seq[i+1]===p2){ n2++; if(seq[i-1]==="BIG") b2++; }
+    }
+  }
+
+  let score=0, w=0;
+  const vote=(p,ww)=>{ score+=(p*2-1)*ww; w+=ww; };
+
+  /* A) CHOPPY -> break (sabse bada fix) */
+  if(alt>=5) vote(last==="BIG"?0.30:0.70, 1.4);
+
+  /* B) long run -> break, short run -> halka follow */
+  if(run>=5) vote(last==="BIG"?0.26:0.74, 1.3);
+  else if(run===4) vote(last==="BIG"?0.33:0.67, 1.1);
+  else if(run===3) vote(last==="BIG"?0.44:0.56, 0.6);
+  else vote(last==="BIG"?0.56:0.44, 0.55);
+
+  /* C) 2-pattern markov */
+  if(n2>=4) vote(b2/n2, 1.0);
+
+  /* D) gap / overdue */
+  const gB=seq.indexOf("BIG"), gS=seq.indexOf("SMALL");
+  if(gB>=0 && gS>=0){
+    const diff=gB-gS;
+    vote(Math.min(0.88, Math.max(0.12, 0.5 + diff*0.02)), 0.55);
+  }
+
+  /* E) frequency mild */
+  const bigs=seq.filter(x=>x==="BIG").length;
+  vote(1-(bigs/seq.length), 0.45);
+
+  const norm = w ? score/w : 0;
+  let pick = norm>=0 ? "BIG" : "SMALL";
+  let conf = Math.round(50 + Math.abs(norm)*62);
+  conf = Math.min(80, Math.max(52, conf));
+
+  return { pick, conf, norm, run, alt };
+}
+
+function digitFor(hist, side){
+  const gap = new Array(10).fill(hist.length+1);
+  for(let i=0;i<hist.length;i++){ const d=+hist[i].number; if(gap[d]===hist.length+1) gap[d]=i; }
+  const pool = side==="BIG"?[5,6,7,8,9]:[0,1,2,3,4];
+  pool.sort((a,b)=>gap[b]-gap[a]);
+  return pool;
+}
+
+function makePred(list){
+  const a = analyze(list);
+
+  /* L2 hold — time based */
+  if(recDepth>=2 && a.run<3){
+    if(!holdEndsAt) holdEndsAt = Date.now() + MARKET[market].holdMs;
+    if(Date.now() < holdEndsAt) return { hold:true, run:a.run, until:holdEndsAt };
+  }
+
+  const rawSide = a.pick;
+  const side = invert ? opp(rawSide) : rawSide;
+
+  const pool = digitFor(list, side);
+  const sur = pool[0], second = pool[1];
+  const two = Math.random()<0.5 ? [sur,second] : [second,sur];
+
+  let conf = a.conf;
+  if(recDepth===1) conf -= 2;
+  conf = Math.min(88, Math.max(52, Math.round(conf)));
+
+  return { side, rawSide, sur, two, conf };
+}
+
+/* ---------- render ---------- */
+function renderResult(){
+  const box=document.getElementById('inner'), res=document.getElementById('result');
+  const m=document.getElementById('modeSel').value, btn=document.getElementById('getBtn');
+  btn.classList.remove('hold');
+
+  if(!predObj){
+    box.innerHTML=`<span style="color:var(--gray);font-size:12px">SCANNING…</span>`;
+    res.classList.add('locked');
+    btn.innerHTML=`<i class="fa-solid fa-bolt"></i> GET RESULT`;
+    document.getElementById('lockHint').textContent='TAP TO UNLOCK PREDICTION';
+    return;
+  }
+
+  if(predObj.hold){
+    box.innerHTML=`<div class="holdbox"><i class="fa-solid fa-pause"></i>
+      <span class="t1">HOLD · L2</span><span class="t2">GET RESULT WAPAS AANE ME</span>
+      <span class="t3" id="holdRem">${mmss(predObj.until-Date.now())}</span></div>`;
+    btn.classList.add('hold');
+    btn.innerHTML=`<i class="fa-solid fa-hourglass-half"></i> HOLDING`;
+    document.getElementById('lockHint').textContent='BREAK SETUP KA INTEZAAR';
+    return;
+  }
+
+  const open = revealedIssue===curIssue;
+  res.classList.toggle('locked', !open);
+
+  const badges=[];
+  if(invert) badges.push(`<span class="badge inv">INVERTED</span>`);
+  if(recDepth===1) badges.push(`<span class="badge l1">RECOVERY L1</span>`);
+  if(recDepth>=2) badges.push(`<span class="badge l2">RECOVERY L2</span>`);
+
+  if(!open){
+    if(m==="N2") box.innerHTML=`<div class="rrow"><div class="num ph">?</div><div class="num ph">?</div></div><div class="ai ph"><i class="fa-solid fa-brain"></i> SURESHOT · ---</div>`;
+    else if(m==="AI") box.innerHTML=`<div class="rrow"><div class="tag ph">???</div></div><div class="ai ph"><i class="fa-solid fa-brain"></i> SURESHOT · ---</div><div class="cw"><div class="cb" style="width:0"></div></div>`;
+    else box.innerHTML=`<div class="rrow"><div class="tag ph">???</div></div>`;
+    if(badges.length) box.innerHTML+=`<div>${badges.join(' ')}</div>`;
+    btn.innerHTML=`<i class="fa-solid fa-bolt"></i> GET RESULT`;
+    document.getElementById('lockHint').textContent='TAP TO UNLOCK PREDICTION';
+    return;
+  }
+
+  if(m==="N2") box.innerHTML=`<div class="rrow">${predObj.two.map(n=>`<div class="num ${n===predObj.sur?'sur':''}">${n}</div>`).join('')}</div><div class="ai"><i class="fa-solid fa-brain"></i> SURESHOT ${predObj.sur} · ${predObj.conf}%</div>`;
+  else if(m==="AI") box.innerHTML=`<div class="rrow"><div class="tag ${predObj.side==='BIG'?'big':'small'}">${predObj.side}</div></div><div class="ai"><i class="fa-solid fa-brain"></i> NEURAL SURESHOT · ${predObj.conf}%</div><div class="cw"><div class="cb" style="width:${predObj.conf}%"></div></div>`;
+  else box.innerHTML=`<div class="rrow"><div class="tag ${predObj.side==='BIG'?'big':'small'}">${predObj.side}</div></div>`;
+  if(badges.length) box.innerHTML+=`<div>${badges.join(' ')}</div>`;
+
+  btn.classList.add('done');
+  btn.innerHTML=`<i class="fa-solid fa-lock"></i> RESULT LOCKED`;
+  document.getElementById('lockHint').textContent='PREDICTION REVEALED';
+}
+
+function shownText(){
+  if(!predObj || predObj.hold) return '—';
+  const m=document.getElementById('modeSel').value;
+  if(m==="N2") return predObj.two.join(' + ');
+  return predObj.side;
+}
+
+function reveal(){
+  if(!predObj || predObj.hold || !curIssue || revealedIssue===curIssue) return;
+  sReveal();
+  revealedIssue=curIssue;
+  logs.unshift({ issue:curIssue, mode:document.getElementById('modeSel').value, shown:shownText(),
+    two:predObj.two.slice(), side:predObj.side, rawSide:predObj.rawSide, sur:predObj.sur, conf:predObj.conf,
+    ok:null, jack:false, num:null, t:Date.now() });
+  if(logs.length>400) logs.pop();
+  if(navigator.vibrate) navigator.vibrate(22);
+  renderResult(); renderLog();
+}
+
+/* ---------- feed ---------- */
+async function pull(){
+  const r=await fetch(API_ROOT+MARKET[market].path+"?pageSize=50&pageNo=1&t="+Date.now(),{cache:"no-store"});
+  const j=await r.json();
+  if(!j||!j.data||!j.data.list) throw new Error("payload");
+  return j.data.list;
+}
+
+function advance(list){
+  curIssue=nextOf(String(list[0].issueNumber));
+  revealedIssue=null;
+  predObj=makePred(buf.length>=10?buf:list);
+  document.getElementById('periodNum').textContent=curIssue;
+  renderResult(); renderLog();
+}
+
+let lastLeft=-1;
+async function tick(){
+  if(fetching||!active) return;
+  fetching=true;
+  try{
+    const list=await pull();
+    if(!list||!list.length) return;
+    mergeBuf(list);
+
+    const latest=list[0], li=String(latest.issueNumber), num=parseInt(latest.number);
+    const ln=document.getElementById('lastNum');
+    if(ln){ ln.textContent=num; ln.className=num>=5?'b':'s'; }
+
+    const secs=MARKET[market].secs;
+    const left=secs-(Math.floor(Date.now()/1000)%secs);
+    document.getElementById('cdTimer').textContent='00:'+String(left).padStart(2,'0');
+    if(left!==lastLeft){ if(left<=5&&left>0) sWarn(); lastLeft=left; }
+
+    if(predObj && predObj.hold){
+      const el=document.getElementById('holdRem');
+      if(el) el.textContent=mmss(predObj.until-Date.now());
+    }
+
+    if(curIssue===null){ advance(list); }
+    else if(BigInt(li)>=BigInt(curIssue)){
+      if(li===curIssue) grade(curIssue,num);
+      logs.forEach(e=>{ if(e.ok===null && e.issue!==curIssue){ e.ok=false; e.num=null; losses++; recDepth++; } });
+      paintStats(); advance(list);
+    }
+  }catch(e){ console.log(e); }
+  finally{ fetching=false; }
+}
+
+function paintStats(){
+  document.getElementById('wC').textContent=wins;
+  document.getElementById('lC').textContent=losses;
+  const t=wins+losses;
+  document.getElementById('tB').textContent=t;
+  document.getElementById('accR').textContent=t?Math.round(wins/t*100)+'%':'—';
+}
+
+function grade(issue,num){
+  const e=logs.find(x=>x.issue===issue && x.ok===null);
+  if(!e) return;
+  const actual=bs(num);
+  pushRaw(e.rawSide===actual);
+  const ok=e.side===actual;
+  e.ok=ok; e.jack=e.two.includes(num); e.num=num;
+  if(ok){ wins++; recDepth=0; holdEndsAt=0; }
+  else { losses++; recDepth++; holdEndsAt=0; }
+  paintStats(); renderLog();
+}
+
+function setLogFilter(f){
+  sClick(); logAll=f==='all';
+  document.getElementById('ltabPeriod').classList.toggle('on',!logAll);
+  document.getElementById('ltabAll').classList.toggle('on',logAll);
+  renderLog();
+}
+
+function renderLog(){
+  const box=document.getElementById('log');
+  box.innerHTML='';
+  const rows=logAll?logs:logs.filter(e=>e.issue===curIssue);
+  if(!rows.length){ box.innerHTML=`<div style="text-align:center;color:var(--gray);padding:20px;font-size:12px">NO SIGNALS</div>`; return; }
+  rows.forEach(e=>{
+    let col='#7d8f88', lbl='PENDING';
+    if(e.ok===true){ col='#2ecc71'; lbl='HIT'; }
+    if(e.jack){ col='#FFD700'; lbl='JACKPOT'; }
+    if(e.ok===false){ col='#FF0033'; lbl=e.num===null?'SKIP':'MISS'; }
+    if(e.mode==="AI" && e.ok!==null) lbl=`AI ${e.conf}% ${e.ok?'HIT':'MISS'}`;
+    const row=document.createElement('div');
+    row.className='hi'; row.style.borderLeftColor=col;
+    row.innerHTML=`<span class="iss">#${e.issue.slice(-7)}</span>
+      <span class="sh" style="color:${col}">${e.shown}</span>
+      <span class="ac">${e.num===null?'—':e.num}</span>
+      <span class="lb" style="color:${col}">${lbl}</span>`;
+    box.appendChild(row);
+  });
+}
+
+function startEngine(){
+  const g=document.getElementById('gameSel'), f=document.getElementById('frame');
+  const p=document.getElementById('predCard'), s=document.getElementById('statsCard');
+  if(!g.value){
+    f.src=''; p.style.display='none'; s.style.display='none';
+    document.getElementById('mktCard').style.display='none';
+    document.getElementById('modeCard').style.display='none';
+    clearInterval(timer); active=false;
+    curIssue=null; predObj=null; revealedIssue=null; renderLog(); return;
+  }
+  if(f.src!==g.value) f.src=g.value;
+  p.style.display='block'; s.style.display='grid';
+  document.getElementById('mktCard').style.display='block';
+  document.getElementById('modeCard').style.display='block';
+  active=true;
+  curIssue=null; predObj=null; revealedIssue=null; buf.length=0;
+  recDepth=0; holdEndsAt=0; rawLog=[]; invert=false;
+  document.getElementById('periodNum').textContent='-------';
+  renderResult();
+  clearInterval(timer); tick();
+  timer=setInterval(tick,1000);
+}
+
+function switchMarket(){
+  sClick();
+  market=document.getElementById('mktSel').value;
+  buf.length=0; recDepth=0; holdEndsAt=0; rawLog=[]; invert=false;
+  curIssue=null; predObj=null; revealedIssue=null;
+  document.getElementById('periodNum').textContent='-------';
+  document.getElementById('cdTimer').textContent=market==="30"?'00:30':'00:60';
+  renderResult(); tick();
+}
+
+function onModeChange(){ sClick(); if(active) renderResult(); }
+
+window.addEventListener('load',()=>{
+  const c=document.querySelector('.bg');
+  for(let i=0;i<24;i++){
+    const d=document.createElement('div');
+    d.className='pt';
+    d.style.left=Math.random()*100+'%';
+    d.style.top=Math.random()*100+'%';
+    d.style.animationDelay=Math.random()*5+'s';
+    d.style.animationDuration=(Math.random()*8+6)+'s';
+    c.appendChild(d);
+  }
+  document.getElementById('pw').focus();
+});
+</script>
+</body>
+</html>
